@@ -83,8 +83,6 @@ class MainWindow(QMainWindow):
         side.setContentsMargins(0, 24, 0, 18)
         side.setSpacing(2)
 
-        side.addSpacing(28)
-
         self.stack = QStackedWidget()
         self.stock_market_page = StockMarketPage()
         self.bonds_page = BondsPage()
