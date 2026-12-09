@@ -133,20 +133,24 @@ def configure_table(table):
     header.setDefaultAlignment(LEFT)
     header.setMinimumSectionSize(65)
     header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
-    header.setStretchLastSection(True)
+    header.setStretchLastSection(False)
 
     # Give the main text column the remaining width instead of stretching
     # every column equally. This keeps dates and numeric values compact.
     stretch_headers = ("Описание", "Название", "Компания", "Эмитент", "Выпуск", "Категория", "Тип операции")
+    stretch_column = None
     for title in stretch_headers:
         for column in range(table.columnCount()):
             item = table.horizontalHeaderItem(column)
             if item and item.text() == title:
-                header.setSectionResizeMode(column, QHeaderView.ResizeMode.Stretch)
+                stretch_column = column
                 break
-        else:
-            continue
-        break
+        if stretch_column is not None:
+            break
+    if stretch_column is None and table.columnCount():
+        stretch_column = table.columnCount() - 1
+    if stretch_column is not None:
+        header.setSectionResizeMode(stretch_column, QHeaderView.ResizeMode.Stretch)
 
     table.verticalHeader().setVisible(False)
     table.verticalHeader().setDefaultSectionSize(38)
