@@ -67,7 +67,7 @@ class ExchangePage(QWidget):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("bankSim — финансовый симулятор")
+        self.setWindowTitle("Финансовый симулятор")
         self.resize(1360, 860)
         self.setMinimumSize(1040, 700)
         central = QWidget()
@@ -83,9 +83,6 @@ class MainWindow(QMainWindow):
         side.setContentsMargins(0, 24, 0, 18)
         side.setSpacing(2)
 
-        brand = QLabel("bankSim")
-        brand.setObjectName("Brand")
-        side.addWidget(brand)
         side.addSpacing(28)
 
         self.stack = QStackedWidget()
