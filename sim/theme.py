@@ -34,18 +34,6 @@ QFrame#Sidebar {
     border: none;
     border-right: 1px solid %(LINE)s;
 }
-QLabel#Brand {
-    font-size: 21px;
-    font-weight: 750;
-    letter-spacing: 0.5px;
-    padding: 0 18px;
-    color: %(TEXT)s;
-}
-QLabel#BrandCaption {
-    color: %(MUTED)s;
-    font-size: 10px;
-    padding: 2px 18px 0 18px;
-}
 QLabel#Muted {
     color: %(MUTED)s;
     font-size: 11px;
