@@ -38,18 +38,13 @@ NUMERIC = {"Сумма", "Цена", "Изменение", "Изменение, 
 RIGHT = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
 LEFT = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
 
-def heading(text, subtitle=""):
+def heading(text):
     box = QVBoxLayout()
     box.setSpacing(2)
     box.setContentsMargins(0, 0, 0, 10)
     title = QLabel(text)
     title.setObjectName("PageTitle")
     box.addWidget(title)
-    if subtitle:
-        subtitle_label = QLabel(subtitle)
-        subtitle_label.setObjectName("PageSub")
-        subtitle_label.setWordWrap(True)
-        box.addWidget(subtitle_label)
     return box
 
 def section(text):
@@ -269,7 +264,7 @@ class DashboardPage(QWidget):
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
-        layout.addLayout(heading("Обзор", "Финансовое состояние, активы и последние операции"))
+        layout.addLayout(heading("Обзор"))
         row = QHBoxLayout()
         self.balance = metric("Баланс счёта", "0,00 ₽")
         self.portfolio = metric("Стоимость портфеля", "0,00 ₽")
@@ -353,7 +348,7 @@ class AccountPage(QWidget):
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
-        layout.addLayout(heading("Банковский счёт", "Управление денежными средствами и история операций"))
+        layout.addLayout(heading("Банковский счёт"))
         self.balance_label = QLabel("Текущий баланс: —")
         self.balance_label.setStyleSheet("font-size: 18px; font-weight: bold; color: #dde0e4; font-family: Helvetica, Arial, sans-serif; padding: 4px 0;")
         layout.addWidget(self.balance_label)
@@ -439,7 +434,7 @@ class PortfolioPage(QWidget):
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
-        layout.addLayout(heading("Портфель", "Состав активов, стоимость позиций и инвестиционный результат"))
+        layout.addLayout(heading("Портфель"))
         summary = QHBoxLayout()
         self.total_metric = metric("Стоимость портфеля", "—", hero=True)
         self.pnl_metric = metric("Нереализованный результат", "—")
@@ -561,7 +556,7 @@ class BondsPage(QWidget):
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
-        layout.addLayout(heading("Рынок облигаций", "Выбирай выпуски, отслеживай купоны и управляй позициями"))
+        layout.addLayout(heading("Рынок облигаций"))
         self.summary = QLabel("Доступно: —")
         self.summary.setStyleSheet("font-size: 16px; font-weight: bold;")
         layout.addWidget(self.summary)
@@ -978,7 +973,7 @@ class ReportsPage(QWidget):
         super().__init__()
         self.setObjectName("ReportsPage")
         outer = QVBoxLayout(self)
-        outer.addLayout(heading("Отчёты", "Денежные потоки, доходность и динамика капитала за выбранный период"))
+        outer.addLayout(heading("Отчёты"))
 
         filters = QHBoxLayout()
         filters.addWidget(QLabel("Период операций и графиков:"))
@@ -1320,7 +1315,7 @@ class StockMarketPage(QWidget):
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
-        layout.addLayout(heading("Акции", "Котировки, история цен и управление позициями"))
+        layout.addLayout(heading("Акции"))
         summary = QHBoxLayout()
         self.cash_label = QLabel("Доступно: —")
         self.cash_label.setStyleSheet("font-size: 16px; font-weight: bold; color: #dde0e4; font-family: Helvetica, Arial, sans-serif;")
