@@ -45,10 +45,6 @@ QLabel#PageTitle {
     color: %(TEXT)s;
     padding-bottom: 1px;
 }
-QLabel#PageSub {
-    color: %(MUTED)s;
-    font-size: 12px;
-}
 QLabel#Section {
     color: %(TEXT)s;
     font-size: 14px;
