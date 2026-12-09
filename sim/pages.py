@@ -33,8 +33,13 @@ TRANSACTION_LABELS = {
     "Withdrawal": "Снятие",
 }
 
-NUMERIC = {"Сумма", "Цена", "Изменение", "Изменение, %", "Итого", "Количество", "Кол-во",
-           "Средняя покупка", "Ср. покупка", "Текущая", "Текущая стоимость", "Прибыль / убыток", "Прибыль / убыток, %"}
+NUMERIC = {
+    "Сумма", "Цена", "Изменение", "Изменение, %", "Итого",
+    "Количество", "Кол-во", "Средняя покупка", "Средняя цена", "Ср. покупка",
+    "Текущая", "Текущая стоимость", "Рыночная стоимость",
+    "Выплата за штуку", "Купон годовых", "Купон за полгода",
+    "Денежный оборот", "Прибыль / убыток", "Прибыль / убыток, %",
+}
 RIGHT = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
 LEFT = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
 
@@ -123,18 +128,38 @@ def configure_table(table):
     table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
     table.setShowGrid(False)
     table.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-    table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-    table.horizontalHeader().setDefaultAlignment(LEFT)
-    table.horizontalHeader().setStretchLastSection(True)
+
+    header = table.horizontalHeader()
+    header.setDefaultAlignment(LEFT)
+    header.setMinimumSectionSize(65)
+    header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+    header.setStretchLastSection(True)
+
+    # Give the main text column the remaining width instead of stretching
+    # every column equally. This keeps dates and numeric values compact.
+    stretch_headers = ("Описание", "Название", "Компания", "Эмитент", "Выпуск", "Категория", "Тип операции")
+    for title in stretch_headers:
+        for column in range(table.columnCount()):
+            item = table.horizontalHeaderItem(column)
+            if item and item.text() == title:
+                header.setSectionResizeMode(column, QHeaderView.ResizeMode.Stretch)
+                break
+        else:
+            continue
+        break
+
     table.verticalHeader().setVisible(False)
     table.verticalHeader().setDefaultSectionSize(38)
     table.setAlternatingRowColors(True)
     table.setWordWrap(False)
+    table.setTextElideMode(Qt.TextElideMode.ElideRight)
+    table.setHorizontalScrollMode(QTableWidget.ScrollMode.ScrollPerPixel)
     table.setMinimumHeight(210)
-    for c in range(table.columnCount()):
-        h = table.horizontalHeaderItem(c)
-        if h and h.text() in NUMERIC:
-            h.setTextAlignment(RIGHT)
+
+    for column in range(table.columnCount()):
+        item = table.horizontalHeaderItem(column)
+        if item and item.text() in NUMERIC:
+            item.setTextAlignment(RIGHT)
 
 def wrap(table):
     card = QFrame()
