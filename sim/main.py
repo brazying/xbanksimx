@@ -18,10 +18,7 @@ class ExchangePage(QWidget):
         header.setSpacing(2)
         title = QLabel("Биржа")
         title.setObjectName("PageTitle")
-        subtitle = QLabel("Акции и облигации в одном разделе")
-        subtitle.setObjectName("PageSub")
         header.addWidget(title)
-        header.addWidget(subtitle)
         layout.addLayout(header)
 
         self.tabs = QTabWidget()
