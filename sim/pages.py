@@ -400,10 +400,9 @@ class AccountPage(QWidget):
                         shortfall = cents - available
                         QMessageBox.warning(
                             self, "Недостаточно средств",
-                            f"Доступный баланс: {money(available)}\n"
-                            f"Сумма операции: {money(cents)}\n"
-                            f"Не хватает: {money(shortfall)}.\n"
-                            "Операция не добавлена. Сначала пополни счёт."
+                            f"Доступно: {money(available)}\n"
+                            f"Требуется: {money(cents)}\n"
+                            f"Не хватает: {money(shortfall)}. Операция не добавлена."
                         )
                         return
                 tx_date = simulated_datetime(conn).isoformat(timespec="seconds")
@@ -706,7 +705,7 @@ class BondsPage(QWidget):
     def execute_trade(self, side):
         ticker=self.selected_ticker
         if not ticker:
-            QMessageBox.warning(self,"Облигация не выбрана","Сначала выбери выпуск.")
+            QMessageBox.warning(self,"Облигация не выбрана","Выбери облигацию.")
             return
         qty=int(self.quantity.value())
         try:
@@ -1624,12 +1623,12 @@ class StockMarketPage(QWidget):
             QMessageBox.warning(
                 self,
                 "Акция не выбрана",
-                "Выбери акцию в разделе «Котировки» для покупки или в «Мои акции» для продажи."
+                "Для покупки выбери акцию в «Котировках», для продажи — в «Моих акциях»."
             )
             return
         quantity = int(self.quantity.value() if side == "BUY" else self.sell_quantity.value())
         if quantity < 1:
-            QMessageBox.warning(self, "Некорректное количество", "Количество акций должно быть целым числом не меньше 1.")
+            QMessageBox.warning(self, "Некорректное количество", "Количество акций должно быть не меньше 1.")
             return
         try:
             with connect() as conn:
