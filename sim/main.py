@@ -67,7 +67,7 @@ class ExchangePage(QWidget):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Финансовый симулятор")
+        self.setWindowTitle("")
         self.resize(1360, 860)
         self.setMinimumSize(1040, 700)
         central = QWidget()
