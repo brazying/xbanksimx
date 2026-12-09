@@ -101,7 +101,6 @@ class MainWindow(QMainWindow):
             button.setCheckable(True)
             button.setChecked(index == 0)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
-            button.setToolTip(f"Открыть раздел «{label}»")
             button.clicked.connect(lambda checked=False, i=index: self.navigate(i))
             side.addWidget(button)
             self.nav_buttons.append(button)
